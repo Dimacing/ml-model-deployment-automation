@@ -13,3 +13,15 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+terraform.tfvars
+
+# Secrets / keys
+authorized_key.json
+*.pem
+*.key
