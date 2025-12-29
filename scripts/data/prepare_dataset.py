@@ -1,15 +1,17 @@
 import argparse
 import zipfile
 from pathlib import Path
-from urllib.request import urlretrieve
+from urllib.parse import urlparse
 
 import pandas as pd
+import requests
 from sklearn.model_selection import train_test_split
 
 DEFAULT_URL = (
     "https://archive.ics.uci.edu/ml/machine-learning-databases/00350/"
     "default%20of%20credit%20card%20clients.xls"
 )
+ALLOWED_SCHEMES = {"http", "https"}
 
 
 def parse_args() -> argparse.Namespace:
@@ -25,8 +27,17 @@ def parse_args() -> argparse.Namespace:
 
 def download_dataset(url: str, raw_dir: Path) -> Path:
     raw_dir.mkdir(parents=True, exist_ok=True)
+    parsed = urlparse(url)
+    if parsed.scheme not in ALLOWED_SCHEMES or not parsed.netloc:
+        raise ValueError(f"Unsupported dataset URL: {url}")
+
     output_path = raw_dir / "credit_default_raw.xls"
-    urlretrieve(url, output_path)
+    response = requests.get(url, stream=True, timeout=30)
+    response.raise_for_status()
+    with output_path.open("wb") as handle:
+        for chunk in response.iter_content(chunk_size=1024 * 1024):
+            if chunk:
+                handle.write(chunk)
     return output_path
 
 

@@ -12,6 +12,7 @@ psutil>=5.9
 evidently>=0.4
 prometheus-client>=0.19
 pyyaml>=6.0
+requests>=2.31
 locust>=2.20
 pytest>=7.4
 xlrd>=2.0.1

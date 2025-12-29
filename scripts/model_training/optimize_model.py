@@ -10,7 +10,7 @@ from torch import nn
 
 from scripts.utils.data_utils import apply_scaler, load_dataset
 from scripts.utils.metrics_utils import classification_metrics
-from scripts.utils.model_utils import load_model
+from scripts.utils.model_utils import load_model, load_model_payload
 
 
 def parse_args() -> argparse.Namespace:
@@ -67,7 +67,8 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     quant_path = out_dir / "model_quantized.pt"
-    torch.save({"state_dict": quantized.state_dict(), "config": torch.load(args.model_path)["config"]}, quant_path)
+    payload = load_model_payload(args.model_path, device="cpu")
+    torch.save({"state_dict": quantized.state_dict(), "config": payload["config"]}, quant_path)
 
     report = {
         "base_metrics": base_metrics,

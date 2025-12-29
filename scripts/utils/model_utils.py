@@ -45,8 +45,12 @@ def save_model(path: str, model: nn.Module, config: ModelConfig) -> None:
     torch.save(payload, path)
 
 
+def load_model_payload(path: str, device: str = "cpu") -> dict:
+    return torch.load(path, map_location=device)  # nosec B614 - trusted model artifacts
+
+
 def load_model(path: str, device: str = "cpu") -> MLP:
-    payload = torch.load(path, map_location=device)
+    payload = load_model_payload(path, device=device)
     cfg = payload["config"]
     config = ModelConfig(
         input_dim=int(cfg["input_dim"]),

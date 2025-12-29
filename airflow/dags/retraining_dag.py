@@ -3,12 +3,13 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta
 from pathlib import Path
-from subprocess import check_call
 
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from airflow.providers.cncf.kubernetes.operators.kubernetes_pod import KubernetesPodOperator
+
+from scripts.monitoring.compute_drift import compute_drift
 
 DEFAULT_ARGS = {
     "owner": "ml-team",
@@ -23,21 +24,7 @@ def check_drift_task(**context) -> dict:
     current = Variable.get("current_data_path", default_var="/data/current.csv")
     out_dir = Variable.get("drift_report_dir", default_var="/reports/drift")
 
-    check_call(
-        [
-            "python",
-            "-m",
-            "scripts.monitoring.compute_drift",
-            "--reference",
-            reference,
-            "--current",
-            current,
-            "--out-dir",
-            out_dir,
-        ]
-    )
-
-    report_path = Path(out_dir) / "drift_report.json"
+    _, report_path = compute_drift(reference, current, out_dir)
     if report_path.exists():
         payload = json.loads(report_path.read_text(encoding="utf-8"))
         context["ti"].xcom_push(key="drift_report", value=payload)

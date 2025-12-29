@@ -43,7 +43,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install bandit pip-audit
       - name: Bandit scan
-        run: bandit -r . -x tests
+        run: bandit -r . --exclude ./tests
       - name: Dependency audit
         run: pip-audit -r requirements-ml.txt -r backend/requirements.txt
 
