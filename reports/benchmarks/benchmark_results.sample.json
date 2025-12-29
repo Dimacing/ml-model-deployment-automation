@@ -1,0 +1,24 @@
+{
+  "instance_type": "cpu-standard-4",
+  "device_used": "cpu",
+  "batch_size": 512,
+  "num_samples": 8192,
+  "system": {
+    "platform": "Linux",
+    "cpu": "Example CPU",
+    "cpu_cores": 4,
+    "memory_gb": 16.0
+  },
+  "torch": {
+    "latency_ms": 0.08,
+    "throughput_rps": 12500.0
+  },
+  "quantized": {
+    "latency_ms": 0.05,
+    "throughput_rps": 20000.0
+  },
+  "onnx": {
+    "latency_ms": 0.04,
+    "throughput_rps": 25000.0
+  }
+}

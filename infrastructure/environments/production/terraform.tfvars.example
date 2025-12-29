@@ -1,0 +1,30 @@
+cloud_id   = "CHANGE_ME"
+folder_id  = "CHANGE_ME"
+zone       = "ru-central1-a"
+project    = "credit-scoring"
+environment = "production"
+
+network_cidr = "10.20.0.0/16"
+
+subnets = [
+  {
+    name           = "subnet-a"
+    zone           = "ru-central1-a"
+    v4_cidr_blocks = ["10.20.1.0/24"]
+  },
+  {
+    name           = "subnet-b"
+    zone           = "ru-central1-b"
+    v4_cidr_blocks = ["10.20.2.0/24"]
+  }
+]
+
+bucket_name   = "credit-scoring-mlops"
+service_account_key_file = "C:/path/to/sa-key.json"
+public_master = false
+preemptible   = false
+enable_gpu    = true
+cpu_min       = 3
+cpu_max       = 10
+gpu_min       = 1
+gpu_max       = 2

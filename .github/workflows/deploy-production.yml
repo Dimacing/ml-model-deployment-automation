@@ -1,0 +1,46 @@
+name: deploy-production
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HW2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Login to Yandex Container Registry
+        env:
+          YC_TOKEN: ${{ secrets.YC_TOKEN }}
+        run: |
+          echo $YC_TOKEN | docker login -u oauth --password-stdin cr.yandex
+      - name: Build and push backend
+        env:
+          REGISTRY_ID: ${{ secrets.YC_REGISTRY_ID }}
+        run: |
+          docker build -t cr.yandex/$REGISTRY_ID/credit-scoring-backend:${{ github.ref_name }} -f backend/Dockerfile .
+          docker push cr.yandex/$REGISTRY_ID/credit-scoring-backend:${{ github.ref_name }}
+      - name: Build and push frontend
+        env:
+          REGISTRY_ID: ${{ secrets.YC_REGISTRY_ID }}
+        run: |
+          docker build -t cr.yandex/$REGISTRY_ID/credit-scoring-frontend:${{ github.ref_name }} -f frontend/Dockerfile frontend
+          docker push cr.yandex/$REGISTRY_ID/credit-scoring-frontend:${{ github.ref_name }}
+      - name: Set kubeconfig
+        env:
+          KUBE_CONFIG_PROD: ${{ secrets.KUBE_CONFIG_PROD }}
+        run: |
+          mkdir -p ~/.kube
+          echo "$KUBE_CONFIG_PROD" | base64 -d > ~/.kube/config
+      - name: Deploy manifests
+        run: |
+          kubectl apply -f deployment/kubernetes
+          kubectl rollout status deployment/credit-scoring-api
+      - name: Monitor rollout
+        run: kubectl get pods -l app.kubernetes.io/name=credit-scoring-api

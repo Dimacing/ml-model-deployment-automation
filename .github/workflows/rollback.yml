@@ -1,0 +1,17 @@
+name: rollback
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set kubeconfig
+        env:
+          KUBE_CONFIG_PROD: ${{ secrets.KUBE_CONFIG_PROD }}
+        run: |
+          mkdir -p ~/.kube
+          echo "$KUBE_CONFIG_PROD" | base64 -d > ~/.kube/config
+      - name: Rollback deployment
+        run: kubectl rollout undo deployment/credit-scoring-api

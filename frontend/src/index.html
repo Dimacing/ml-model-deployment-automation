@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credit Scoring Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="grid"></div>
+    </div>
+
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Credit Scoring System</p>
+        <h1>Industrial MLOps Playground</h1>
+        <p class="subtitle">
+          Paste a JSON payload and request a probability from the deployed ONNX model.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Payload</h2>
+          <span class="hint">POST /predict</span>
+        </div>
+        <textarea id="payload" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="send">Run Scoring</button>
+          <span id="status"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Response</h2>
+          <span class="hint">probability + label</span>
+        </div>
+        <pre id="response">{}</pre>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

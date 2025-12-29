@@ -1,0 +1,34 @@
+name: canary-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      canary_weight:
+        description: "Nginx canary weight (0-100)"
+        required: true
+        default: "10"
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HW2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set kubeconfig
+        env:
+          KUBE_CONFIG_PROD: ${{ secrets.KUBE_CONFIG_PROD }}
+        run: |
+          mkdir -p ~/.kube
+          echo "$KUBE_CONFIG_PROD" | base64 -d > ~/.kube/config
+      - name: Apply canary deployment
+        run: |
+          kubectl apply -f deployment/kubernetes/optional/backend-canary-deployment.yaml
+          kubectl apply -f deployment/kubernetes/optional/backend-canary-service.yaml
+      - name: Apply canary ingress
+        run: |
+          kubectl apply -f deployment/kubernetes/optional/canary-ingress.yaml
+          kubectl annotate ingress credit-scoring-api-canary \
+            nginx.ingress.kubernetes.io/canary-weight=${{ github.event.inputs.canary_weight }} --overwrite

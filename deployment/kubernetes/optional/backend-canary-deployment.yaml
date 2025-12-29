@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credit-scoring-api-canary
+  labels:
+    app.kubernetes.io/name: credit-scoring-api
+    track: canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: credit-scoring-api
+      track: canary
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: credit-scoring-api
+        track: canary
+    spec:
+      containers:
+        - name: api
+          image: cr.yandex/crpq4a4g669a0ik9kjug/credit-scoring-backend:canary
+          ports:
+            - containerPort: 8000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: credit-scoring-api-config
+            - secretRef:
+                name: credit-scoring-api-secrets
+

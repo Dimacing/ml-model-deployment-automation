@@ -1,0 +1,22 @@
+{
+  "model_path": "models\\model.pt",
+  "scaler_path": "models\\scaler.pkl",
+  "feature_path": "models\\features.json",
+  "metrics": {
+    "accuracy": 0.8166666666666667,
+    "roc_auc": 0.767925411594223,
+    "f1": 0.4869402985074627,
+    "precision": 0.6389228886168911,
+    "recall": 0.3933685003767898
+  },
+  "params": {
+    "epochs": 15,
+    "batch_size": 256,
+    "lr": 0.001,
+    "hidden_dims": [
+      64,
+      32
+    ],
+    "dropout": 0.2
+  }
+}

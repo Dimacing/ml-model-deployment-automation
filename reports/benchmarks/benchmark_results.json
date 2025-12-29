@@ -1,0 +1,24 @@
+{
+  "instance_type": "local",
+  "device_used": "cpu",
+  "batch_size": 512,
+  "num_samples": 6000,
+  "system": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_cores": 16,
+    "memory_gb": 15.73
+  },
+  "torch": {
+    "latency_ms": 0.002920816667028703,
+    "throughput_rps": 342369.9992157615
+  },
+  "quantized": {
+    "latency_ms": 0.0034523999978167317,
+    "throughput_rps": 289653.57450828166
+  },
+  "onnx": {
+    "latency_ms": 0.00028513333139320213,
+    "throughput_rps": 3507131.1905691884
+  }
+}

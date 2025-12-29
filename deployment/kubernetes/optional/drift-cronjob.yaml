@@ -1,0 +1,37 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: credit-scoring-drift
+spec:
+  schedule: "0 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: drift-check
+              image: cr.yandex/crpq4a4g669a0ik9kjug/credit-scoring-backend:latest
+              command:
+                - python
+                - -m
+                - scripts.monitoring.compute_drift
+                - --reference
+                - /data/reference.csv
+                - --current
+                - /data/current.csv
+                - --out-dir
+                - /reports
+              volumeMounts:
+                - name: data
+                  mountPath: /data
+                - name: reports
+                  mountPath: /reports
+          restartPolicy: OnFailure
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: credit-scoring-data
+            - name: reports
+              persistentVolumeClaim:
+                claimName: credit-scoring-reports
+
